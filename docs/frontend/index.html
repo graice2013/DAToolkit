@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DataMind - 智能数据分析平台</title>
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 侧边栏导航 -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">📊</div>
+                    <span class="logo-text">DataMind</span>
+                </div>
+            </div>
+
+            <nav class="nav-section">
+                <div class="nav-section-title">开始</div>
+                <div class="nav-item active" onclick="window.showPage('welcome')">
+                    <span class="nav-item-icon">🏠</span>
+                    <span>首页</span>
+                </div>
+                <div class="nav-item" onclick="window.showPage('import')">
+                    <span class="nav-item-icon">📥</span>
+                    <span>数据导入</span>
+                </div>
+            </nav>
+
+            <nav class="nav-section">
+                <div class="nav-section-title">数据分析</div>
+                <div class="nav-item" onclick="window.showPage('analysis')">
+                    <span class="nav-item-icon">📈</span>
+                    <span>数据分析</span>
+                </div>
+                <div class="nav-item" onclick="window.showPage('visualization')">
+                    <span class="nav-item-icon">📊</span>
+                    <span>数据可视化</span>
+                </div>
+                <div class="nav-item" onclick="window.showPage('report')">
+                    <span class="nav-item-icon">📄</span>
+                    <span>报告生成</span>
+                </div>
+            </nav>
+
+            <nav class="nav-section">
+                <div class="nav-section-title">智能助手</div>
+                <div class="nav-item" onclick="window.showPage('assistant')">
+                    <span class="nav-item-icon">🤖</span>
+                    <span>AI助手</span>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">李</div>
+                    <div class="user-details">
+                        <div class="user-name">李明</div>
+                        <div class="user-role">数据分析师</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- 主内容区域 -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="header-left">
+                    <h1 class="page-title" id="pageTitle">首页</h1>
+                    <div class="breadcrumb" id="breadcrumb">
+                        <span class="breadcrumb-item">首页</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input type="text" placeholder="搜索功能、数据、分析...">
+                    </div>
+                    <button class="btn btn-primary" onclick="window.UI.showToast('创建新项目功能开发中'); ">
+                        <span>+</span> 新建项目
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-area" id="mainContent">
+                <!-- 首页 -->
+                <div id="welcomePage" class="welcome-screen">
+                    <div class="welcome-icon">🚀</div>
+                    <h1 class="welcome-title">欢迎使用 DataMind</h1>
+                    <p class="welcome-desc">
+                        智能数据分析平台，通过自然语言或拖拽操作，轻松完成从数据导入到报告生成的全流程分析
+                    </p>
+                    <div class="quick-actions">
+                        <div class="quick-action-card" onclick="window.showPage('import')">
+                            <div class="quick-action-icon">📊</div>
+                            <h3 class="quick-action-title">导入数据</h3>
+                            <p class="quick-action-desc">支持Excel、CSV、JSON、API等多种数据源导入</p>
+                        </div>
+                        <div class="quick-action-card" onclick="window.showPage('assistant')">
+                            <div class="quick-action-icon">🤖</div>
+                            <h3 class="quick-action-title">AI智能分析</h3>
+                            <p class="quick-action-desc">用自然语言描述需求，AI自动完成分析</p>
+                        </div>
+                        <div class="quick-action-card" onclick="window.showPage('analysis')">
+                            <div class="quick-action-icon">📈</div>
+                            <h3 class="quick-action-title">数据分析</h3>
+                            <p class="quick-action-desc">拖拽式操作，灵活配置分析维度</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据导入页面 -->
+                <div id="importPage" style="display: none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon blue">📁</div>
+                            </div>
+                            <div class="stat-value">1,258</div>
+                            <div class="stat-label">数据文件</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon green">📊</div>
+                            </div>
+                            <div class="stat-value">86,542</div>
+                            <div class="stat-label">数据记录</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon yellow">🔄</div>
+                            </div>
+                            <div class="stat-value">12</div>
+                            <div class="stat-label">数据源</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-icon purple">✅</div>
+                            </div>
+                            <div class="stat-value">98%</div>
+                            <div class="stat-label">数据质量</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">导入数据</h3>
+                            <button class="btn btn-secondary" onclick="window.UI.showToast('连接数据源功能开发中'); ">
+                                <span>🔗</span> 连接数据源
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="upload-zone" id="uploadZone">
+                                <div class="upload-icon">📤</div>
+                                <h3 class="upload-title">拖拽文件到此处或点击上传</h3>
+                                <p class="upload-desc">支持Excel、CSV、JSON批量上传</p>
+                                <div class="upload-formats">
+                                    <span class="format-tag">.xlsx</span>
+                                    <span class="format-tag">.xls</span>
+                                    <span class="format-tag">.csv</span>
+                                    <span class="format-tag">.json</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 24px;">
+                        <div class="card-header">
+                            <h3 class="card-title">最近导入</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="data-table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>文件名</th>
+                                            <th>类型</th>
+                                            <th>大小</th>
+                                            <th>记录数</th>
+                                            <th>导入时间</th>
+                                            <th>状态</th>
+                                            <th>操作</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>Q1销售数据.xlsx</td>
+                                            <td><span class="column-type">Excel</span></td>
+                                            <td>2.4 MB</td>
+                                            <td>12,856</td>
+                                            <td>2026-05-04 09:30</td>
+                                            <td><span class="quality-badge success">✓ 已完成</span></td>
+                                            <td><a href="#" onclick="window.UI.showToast('查看详情'); return false;" style="color: var(--primary-color);">查看</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>用户行为日志.csv</td>
+                                            <td><span class="column-type">CSV</span></td>
+                                            <td>15.8 MB</td>
+                                            <td>156,234</td>
+                                            <td>2026-05-04 08:15</td>
+                                            <td><span class="quality-badge success">✓ 已完成</span></td>
+                                            <td><a href="#" onclick="window.UI.showToast('查看详情'); return false;" style="color: var(--primary-color);">查看</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>财务报表_2026.json</td>
+                                            <td><span class="column-type">JSON</span></td>
+                                            <td>856 KB</td>
+                                            <td>3,421</td>
+                                            <td>2026-05-03 16:45</td>
+                                            <td><span class="quality-badge warning">⚠ 需清洗</span></td>
+                                            <td><a href="#" onclick="window.UI.showToast('处理数据'); return false;" style="color: var(--primary-color);">处理</a></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据分析页面 -->
+                <div id="analysisPage" style="display: none;">
+                    <div class="process-steps">
+                        <div class="process-step completed">
+                            <div class="step-icon">✓</div>
+                            <span class="step-label">数据准备</span>
+                        </div>
+                        <div class="process-step active">
+                            <div class="step-icon">2</div>
+                            <span class="step-label">选择分析</span>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon">3</div>
+                            <span class="step-label">配置参数</span>
+                        </div>
+                        <div class="process-step">
+                            <div class="step-icon">4</div>
+                            <span class="step-label">生成结果</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">选择分析类型</h3>
+                        </div>
+                        <div class="card-body">
+                            <div class="analysis-grid">
+                                <div class="analysis-card selected" data-type="trend">
+                                    <div class="analysis-icon">📈</div>
+                                    <h4 class="analysis-title">趋势分析</h4>
+                                    <p class="analysis-desc">分析数据随时间变化的趋势</p>
+                                </div>
+                                <div class="analysis-card" data-type="comparison">
+                                    <div class="analysis-icon">📊</div>
+                                    <h4 class="analysis-title">对比分析</h4>
+                                    <p class="analysis-desc">对比不同维度之间的差异</p>
+                                </div>
+                                <div class="analysis-card" data-type="distribution">
+                                    <div class="analysis-icon">🎯</div>
+                                    <h4 class="analysis-title">分布分析</h4>
+                                    <p class="analysis-desc">分析数据的分布特征</p>
+                                </div>
+                                <div class="analysis-card" data-type="correlation">
+                                    <div class="analysis-icon">🔗</div>
+                                    <h4 class="analysis-title">相关性分析</h4>
+                                    <p class="analysis-desc">分析变量之间的关系</p>
+                                </div>
+                                <div class="analysis-card" data-type="prediction">
+                                    <div class="analysis-icon">📉</div>
+                                    <h4 class="analysis-title">回归预测</h4>
+                                    <p class="analysis-desc">基于历史数据预测未来</p>
+                                </div>
+                                <div class="analysis-card" data-type="clustering">
+                                    <div class="analysis-icon">👥</div>
+                                    <h4 class="analysis-title">聚类分析</h4>
+                                    <p class="analysis-desc">按特征对数据进行分组</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card" style="margin-top: 24px;">
+                        <div class="card-header">
+                            <h3 class="card-title">配置分析参数</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                                <div>
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">X轴字段</label>
+                                    <select style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px;">
+                                        <option>日期</option>
+                                        <option>月份</option>
+                                        <option>季度</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">Y轴字段</label>
+                                    <select style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px;">
+                                        <option>销售额</option>
+                                        <option>订单数</option>
+                                        <option>利润</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">分组字段</label>
+                                    <select style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px;">
+                                        <option>不分组</option>
+                                        <option>区域</option>
+                                        <option>产品类别</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">时间范围</label>
+                                    <select style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px;">
+                                        <option>最近30天</option>
+                                        <option>本季度</option>
+                                        <option>本年</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="margin-top: 24px;">
+                                <button class="btn btn-primary" onclick="window.runAnalysis()">开始分析</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="analysisResult" class="card" style="margin-top: 24px; display: none;">
+                        <div class="card-header">
+                            <h3 class="card-title">分析结果</h3>
+                            <div style="display: flex; gap: 8px;">
+                                <button class="btn btn-secondary" onclick="window.UI.showToast('导出功能开发中'); ">📥 导出数据</button>
+                                <button class="btn btn-secondary" onclick="window.UI.showToast('图表生成中'); ">📊 生成图表</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-container" id="analysisChart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 数据可视化页面 -->
+                <div id="visualizationPage" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">数据可视化</h3>
+                            <div>
+                                <button class="btn btn-secondary" onclick="window.UI.showToast('导出图片功能开发中'); ">📥 导出图片</button>
+                                <button class="btn btn-primary" onclick="window.UI.showToast('保存成功'); ">💾 保存</button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="chart-type-selector">
+                                <button class="chart-type-btn active" onclick="window.changeChartType('bar')">📊 柱状图</button>
+                                <button class="chart-type-btn" onclick="window.changeChartType('line')">📈 折线图</button>
+                                <button class="chart-type-btn" onclick="window.changeChartType('pie')">🥧 饼图</button>
+                                <button class="chart-type-btn" onclick="window.changeChartType('scatter')">📍 散点图</button>
+                                <button class="chart-type-btn" onclick="window.changeChartType('radar')">🕸️ 雷达图</button>
+                            </div>
+                            <div class="chart-container" id="mainChart"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 报告生成页面 -->
+                <div id="reportPage" style="display: none;">
+                    <div class="card">
+                        <div class="card-header">
+                            <h3 class="card-title">生成报告</h3>
+                        </div>
+                        <div class="card-body">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                                <div>
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">报告模板</label>
+                                    <select style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px;">
+                                        <option>标准分析报告</option>
+                                        <option>数据汇总报告</option>
+                                        <option>执行摘要</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label style="display: block; font-weight: 500; margin-bottom: 8px;">导出格式</label>
+                                    <select style="width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px;">
+                                        <option>Word (.docx)</option>
+                                        <option>Excel (.xlsx)</option>
+                                        <option>PDF (.pdf)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="margin-top: 24px;">
+                                <label style="display: block; font-weight: 500; margin-bottom: 8px;">包含内容</label>
+                                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;">
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" checked> 数据概览
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" checked> 统计分析
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" checked> 图表展示
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" checked> 趋势分析
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox"> 对比分析
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" checked> 关键洞察
+                                    </label>
+                                </div>
+                            </div>
+                            <div style="margin-top: 24px; display: flex; gap: 12px;">
+                                <button class="btn btn-secondary" onclick="window.UI.showToast('预览功能开发中'); ">👁️ 预览报告</button>
+                                <button class="btn btn-primary" onclick="window.UI.showToast('报告生成中...'); setTimeout(()=>window.UI.showToast('报告生成成功！', 'success'), 1500); ">📄 生成报告</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI助手页面 -->
+                <div id="assistantPage" style="display: none;">
+                    <div class="chat-container">
+                        <div class="chat-messages" id="chatMessages">
+                            <div class="chat-message bot">
+                                <div class="message-avatar bot">🤖</div>
+                                <div class="message-content">
+                                    <div class="message-bubble">
+                                        你好！我是你的智能数据分析助手。<br><br>
+                                        我可以帮你：<br>
+                                        • 分析数据，发现趋势和规律<br>
+                                        • 生成可视化图表<br>
+                                        • 撰写数据分析报告<br>
+                                        • 回答数据相关问题<br><br>
+                                        请上传数据文件或直接告诉我你想分析什么 📊
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-input-container">
+                            <div class="chat-input-wrapper">
+                                <textarea class="chat-input" id="chatInput" placeholder="输入你的问题或需求..." rows="1"></textarea>
+                                <div class="chat-actions">
+                                    <button class="chat-send-btn" onclick="window.sendMessage()">➤</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast提示容器 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 应用脚本 -->
+    <script src="api.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
