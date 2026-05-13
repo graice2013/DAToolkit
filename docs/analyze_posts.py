@@ -1,146 +1,146 @@
-import json
-import re
-from collections import defaultdict
+"""
+SOLO挑战赛作品集数据分析脚本
 
-# 读取帖子内容汇总
-with open('SOLO挑战赛_数据分析场景_帖子内容汇总.json', 'r', encoding='utf-8') as f:
-    data = json.load(f)
+模块说明:
+    本脚本用于从SOLO挑战赛作品集的Excel文件中筛选出"数据分析"场景的帖子，
+    并输出详细的帖子信息，同时保存筛选结果到新的Excel文件中。
 
-posts = data['posts']
-print("=" * 80)
-print("SOLO挑战赛帖子分析报告")
-print("=" * 80)
-print(f"\n开始分析 {len(posts)} 条帖子...\n")
+功能:
+    1. 读取SOLO挑战赛作品集数据表
+    2. 筛选场景为"数据分析"的帖子
+    3. 输出每个帖子的详细信息
+    4. 保存筛选结果到新的Excel文件
+    5. 输出统计信息（总数、浏览量、回复数等）
 
-# 定义分类关键词
-scenario_keywords = {
-    "金融数据分析": ["金融", "股票", "A股", "量化", "投资", "ETF", "基金", "信贷", "风控", "交易", "财务"],
-    "内容运营分析": ["小红书", "公众号", "B站", "短视频", "抖音", "内容", "运营", "自媒体", "笔记", "文章", "视频"],
-    "企业管理分析": ["企业", "管理", "员工", "考勤", "CRM", "ERP", "项目", "团队", "协作", "办公"],
-    "教育数据分析": ["教育", "学生", "教师", "课程", "学习", "培训", "教学", "学员"],
-    "医疗健康分析": ["医疗", "健康", "医院", "患者", "病历", "诊断"],
-    "商业智能分析": ["BI", "商业智能", "数据看板", "报表", "仪表盘", "KPI", "OLAP"],
-    "专业领域分析": ["BIM", "工程", "建筑", "施工", "制造", "供应链", "物流"],
-    "生活服务分析": ["生活", "服务", "工具", "效率", "个人", "日常"]
-}
+依赖:
+    - pandas: 用于读取和处理Excel文件
 
-problem_keywords = {
-    "效率低下": ["效率", "耗时", "手动", "慢", "繁琐", "重复"],
-    "数据分散": ["分散", "零散", "多个", "无法集中", "孤岛"],
-    "缺乏洞察": ["不知道", "无法判断", "凭感觉", "缺乏数据", "盲目"],
-    "门槛太高": ["门槛", "需要", "不会", "不懂", "零基础"],
-    "成本过高": ["成本", "贵", "费用", "人力", "投入大"]
-}
+作者: DataMind Team
+日期: 2026-05-11
+"""
 
-algorithm_keywords = {
-    "数据采集": ["爬虫", "API", "爬取", "采集", "抓取", "OCR", "截图"],
-    "数据清洗": ["清洗", "去重", "标准化", "规范化", "格式化"],
-    "统计分析": ["统计", "均值", "中位数", "标准差", "IQR", "汇总"],
-    "机器学习": ["机器学习", "模型", "预测", "分类", "聚类", "回归", "因子"],
-    "自然语言处理": ["NLP", "情感", "文本", "分词", "关键词", "语义"],
-    "数据可视化": ["图表", "可视化", "看板", "Dashboard", "ECharts", "matplotlib"],
-    "评分模型": ["评分", "评级", "评分模型", "权重", "打分"],
-    "优先级模型": ["RICE", "KANO", "优先级", "重要程度"]
-}
+import pandas as pd
 
-def classify_text(text, keywords_dict):
-    """根据关键词分类"""
-    if not text:
-        return []
-    text_lower = text.lower()
-    matched = []
-    for category, keywords in keywords_dict.items():
-        for keyword in keywords:
-            if keyword.lower() in text_lower:
-                matched.append(category)
-                break
-    return list(set(matched)) if matched else ["其他"]
 
-def extract_features(post):
-    """提取帖子的关键特征"""
-    full_content = post.get('full_content', '') or ''
-    brief = post.get('brief', '') or ''
-    highlights = post.get('highlights', '') or ''
-    summary = post.get('summary', '') or ''
-    title = post.get('title', '') or ''
+def main():
+    """
+    主函数，执行数据分析场景帖子的筛选和输出
+    
+    功能流程:
+        1. 读取Excel文件
+        2. 筛选数据分析场景帖子
+        3. 输出帖子详情
+        4. 保存筛选结果
+        5. 输出统计信息
+    
+    参数:
+        无
+    
+    返回值:
+        无
+    """
+    # ==================== 配置参数 ====================
+    # 输入Excel文件路径
+    excel_file = 'SOLO挑战赛作品集_数据表_总表.xlsx'
+    # 输出Excel文件路径
+    output_file = 'SOLO挑战赛_数据分析场景_筛选结果.xlsx'
+    # 目标工作表名称
+    sheet_name = '数据表'
+    # 筛选条件：场景字段值
+    target_scene = '数据分析'
+    
+    # ==================== 读取数据 ====================
+    # 使用pandas读取Excel文件的指定工作表
+    df = pd.read_excel(excel_file, sheet_name=sheet_name)
+    
+    # ==================== 输出文件基本信息 ====================
+    print("=" * 100)
+    print("SOLO挑战赛作品集 - 数据分析场景帖子筛选")
+    print("=" * 100)
+    print(f"\n总数据量: {len(df)} 条")  # 输出数据表总行数
+    print(f"字段列表: {df.columns.tolist()}")  # 输出所有字段名称
+    
+    # ==================== 筛选数据 ====================
+    # 使用布尔索引筛选场景为"数据分析"的行
+    # .copy()用于创建副本，避免SettingWithCopy警告
+    df_data_analysis = df[df['场景'] == target_scene].copy()
+    print(f"\n数据分析场景帖子数量: {len(df_data_analysis)} 条")
+    
+    # ==================== 输出帖子详情 ====================
+    print("\n" + "=" * 100)
+    print("数据分析场景帖子详情:")
+    print("=" * 100)
+    
+    # 遍历筛选后的所有数据分析场景帖子
+    for idx, row in df_data_analysis.iterrows():
+        # 输出帖子序号
+        print(f"\n【帖子 {idx + 1}】")
+        print("-" * 100)
+        
+        # 输出帖子基本信息
+        print(f"TopicID: {row['TopicID']}")  # 帖子唯一标识
+        print(f"赛道: {row['赛道']}")  # 所属赛道
+        print(f"行业: {row['行业']}")  # 所属行业
+        print(f"职业: {row['职业']}")  # 作者职业
+        print(f"场景: {row['场景']}")  # 应用场景
+        print(f"标题: {row['标题']}")  # 帖子标题
+        print(f"帖子链接: {row['帖子链接']}")  # 帖子URL
+        print(f"作者: {row['作者']}")  # 作者名称
+        
+        # 输出作品简介，超过200字符则截断并添加省略号
+        intro = str(row['作品简介'])
+        if len(intro) > 200:
+            print(f"作品简介: {intro[:200]}...")
+        else:
+            print(f"作品简介: {intro}")
+        
+        # 输出作品亮点，超过300字符则截断并添加省略号
+        highlight = str(row['作品亮点'])
+        if len(highlight) > 300:
+            print(f"作品亮点: {highlight[:300]}...")
+        else:
+            print(f"作品亮点: {highlight}")
+        
+        # 输出互动数据
+        print(f"浏览量: {row['浏览量']}")  # 帖子浏览次数
+        print(f"回复数: {row['回复数']}")  # 评论/回复数量
+        print(f"投票数: {row['投票数']}")  # 投票数量
+        print(f"标签: {row['标签']}")  # 帖子标签
+        print(f"点赞数: {row['点赞数']}")  # 点赞数量
+        
+        # 输出时间信息
+        print(f"发布时间: {row['发布时间']}")  # 帖子发布时间
+        print(f"最后回复时间: {row['最后回复时间']}")  # 最后回复时间
+        print(f"是否置顶: {row['是否置顶']}")  # 置顶状态
+        
+        # 输出摘要，超过300字符则截断并添加省略号
+        summary = str(row['摘要'])
+        if len(summary) > 300:
+            print(f"摘要: {summary[:300]}...")
+        else:
+            print(f"摘要: {summary}")
+    
+    # ==================== 保存筛选结果 ====================
+    # 将筛选结果保存到新的Excel文件，不包含行索引
+    df_data_analysis.to_excel(output_file, index=False)
+    print("\n" + "=" * 100)
+    print(f"筛选结果已保存到: {output_file}")
+    print("=" * 100)
+    
+    # ==================== 输出统计信息 ====================
+    print("\n统计信息:")
+    print(f"- 数据分析场景帖子总数: {len(df_data_analysis)}")
+    print(f"- 总浏览量: {df_data_analysis['浏览量'].sum()}")  # 所有帖子浏览量之和
+    print(f"- 总回复数: {df_data_analysis['回复数'].sum()}")  # 所有帖子回复数之和
+    print(f"- 总投票数: {df_data_analysis['投票数'].sum()}")  # 所有帖子投票数之和
+    print(f"- 总点赞数: {df_data_analysis['点赞数'].sum()}")  # 所有帖子点赞数之和
+    
+    # 输出分类统计
+    print(f"- 赛道分布:\n{df_data_analysis['赛道'].value_counts()}")  # 按赛道统计数量
+    print(f"- 行业分布:\n{df_data_analysis['行业'].value_counts()}")  # 按行业统计数量
+    print(f"- 职业分布:\n{df_data_analysis['职业'].value_counts()}")  # 按职业统计数量
 
-    all_text = f"{title} {brief} {highlights} {summary}"
 
-    # 应用场景分类
-    scenarios = classify_text(all_text, scenario_keywords)
-    if not scenarios or scenarios == ['其他']:
-        scenarios = ['通用数据分析']
-
-    # 问题分类
-    problems = classify_text(all_text, problem_keywords)
-    if not problems or problems == ['其他']:
-        problems = ['需求驱动']
-
-    # 算法分类
-    algorithms = classify_text(all_text, algorithm_keywords)
-    if not algorithms or algorithms == ['其他']:
-        algorithms = ['基础数据处理']
-
-    return {
-        'scenarios': scenarios,
-        'problems': problems,
-        'algorithms': algorithms
-    }
-
-# 分析所有帖子
-analyzed_posts = []
-scenario_stats = defaultdict(list)
-algorithm_stats = defaultdict(list)
-problem_stats = defaultdict(list)
-
-for post in posts:
-    features = extract_features(post)
-
-    analyzed_post = {
-        'topic_id': post['topic_id'],
-        'title': post['title'],
-        'author': post['author'],
-        'track': post['track'],
-        'views': post['views'],
-        'votes': post['votes'],
-        'scenarios': features['scenarios'],
-        'problems': features['problems'],
-        'algorithms': features['algorithms'],
-        'brief': post['brief'],
-        'highlights': post['highlights']
-    }
-    analyzed_posts.append(analyzed_post)
-
-    # 统计各分类
-    for scenario in features['scenarios']:
-        scenario_stats[scenario].append(analyzed_post)
-    for algorithm in features['algorithms']:
-        algorithm_stats[algorithm].append(analyzed_post)
-    for problem in features['problems']:
-        problem_stats[problem].append(analyzed_post)
-
-print(f"[OK] 分析完成！共分析了 {len(analyzed_posts)} 条帖子\n")
-
-# 保存分析结果
-with open('SOLO挑战赛_帖子分析结果.json', 'w', encoding='utf-8') as f:
-    json.dump({
-        'analyzed_posts': analyzed_posts,
-        'scenario_stats': {k: len(v) for k, v in scenario_stats.items()},
-        'algorithm_stats': {k: len(v) for k, v in algorithm_stats.items()},
-        'problem_stats': {k: len(v) for k, v in problem_stats.items()}
-    }, f, ensure_ascii=False, indent=2)
-
-print("\n[STAT] 统计分析结果:\n")
-print("应用场景分布:")
-for scenario, count in sorted(scenario_stats.items(), key=lambda x: -len(x[1])):
-    print(f"  - {scenario}: {len(scenario_stats[scenario])} 个项目")
-
-print("\n算法分类分布:")
-for algorithm, count in sorted(algorithm_stats.items(), key=lambda x: -len(x[1])):
-    print(f"  - {algorithm}: {len(algorithm_stats[algorithm])} 个项目")
-
-print("\n问题类型分布:")
-for problem, count in sorted(problem_stats.items(), key=lambda x: -len(x[1])):
-    print(f"  - {problem}: {len(problem_stats[problem])} 个项目")
-
-print("\n[OK] 统计分析结果:\n")
+if __name__ == '__main__':
+    # 程序入口点，执行主函数
+    main()
